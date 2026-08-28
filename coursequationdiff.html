@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Complet — Équations Différentielles — Terminale Spé Maths</title>
+
+    <!-- MathJax pour les formules mathématiques -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --card: #1c2333;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --gold: #d29922;
+            --green: #3fb950;
+            --red: #f85149;
+            --purple: #bc8cff;
+            --pink: #ff7b72;
+            --cyan: #39c5cf;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* En-tête */
+        .course-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0d1117, #161b22);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .course-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #58a6ff, #d29922);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .course-header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        .section {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            color: var(--gold);
+        }
+
+        /* Formules mathématiques */
+        .formula {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.15rem;
+            border-left: 4px solid var(--accent);
+            overflow-x: auto;
+        }
+
+        .formula.gold { border-left-color: var(--gold); }
+        .formula.green { border-left-color: var(--green); }
+        .formula.red { border-left-color: var(--red); }
+        .formula.purple { border-left-color: var(--purple); }
+        .formula.cyan { border-left-color: var(--cyan); }
+
+        .formula .label {
+            display: block;
+            font-size: 0.75rem;
+            font-family: -apple-system, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Définitions et théorèmes */
+        .definition, .theorem, .property, .example, .warning, .method {
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .definition {
+            background: rgba(88, 166, 255, 0.08);
+            border-left: 4px solid var(--accent);
+        }
+
+        .theorem {
+            background: rgba(210, 153, 34, 0.08);
+            border-left: 4px solid var(--gold);
+        }
+
+        .property {
+            background: rgba(63, 185, 80, 0.08);
+            border-left: 4px solid var(--green);
+        }
+
+        .example {
+            background: rgba(188, 140, 255, 0.08);
+            border-left: 4px solid var(--purple);
+        }
+
+        .warning {
+            background: rgba(248, 81, 73, 0.08);
+            border-left: 4px solid var(--red);
+        }
+
+        .method {
+            background: rgba(57, 197, 207, 0.08);
+            border-left: 4px solid var(--cyan);
+        }
+
+        .definition .tag, .theorem .tag, .property .tag, .example .tag, .warning .tag, .method .tag {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .definition .tag { color: var(--accent); }
+        .theorem .tag { color: var(--gold); }
+        .property .tag { color: var(--green); }
+        .example .tag { color: var(--purple); }
+        .warning .tag { color: var(--red); }
+        .method .tag { color: var(--cyan); }
+
+        /* Graphiques */
+        .graph-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .graph-box svg {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+        .graph-caption {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--card);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Listes */
+        ul, ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Sommaire */
+        .toc {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+
+        .toc h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .course-header h1 { font-size: 1.8rem; }
+            .section { padding: 20px; }
+            .formula { font-size: 1rem; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ==================== EN-TÊTE ==================== -->
+    <div class="course-header">
+        <h1>Équations Différentielles</h1>
+        <p class="subtitle">Cours complet — Terminale Spécialité Mathématiques</p>
+    </div>
+
+    <!-- ==================== SOMMAIRE ==================== -->
+    <div class="toc">
+        <h3>📋 Sommaire</h3>
+        <ol>
+            <li><a href="#s1">Notion d'équation différentielle</a></li>
+            <li><a href="#s2">Équation $y' = ay$</a></li>
+            <li><a href="#s3">Équation $y' = ay + b$</a></li>
+            <li><a href="#s4">Équation $y' = ay + f(x)$</a></li>
+            <li><a href="#s5">Problème de Cauchy</a></li>
+            <li><a href="#s6">Applications</a></li>
+            <li><a href="#s7">Méthodes et pièges classiques</a></li>
+        </ol>
+    </div>
+
+    <!-- ==================== SECTION 1 : NOTION D'ÉQUATION DIFFÉRENTIELLE ==================== -->
+    <div class="section" id="s1">
+        <h2>1. Notion d'équation différentielle</h2>
+
+        <h3>1.1 Définition</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>Une <strong>équation différentielle</strong> est une équation dont l'inconnue est une <strong>fonction</strong> $y$ et dans laquelle apparaissent la fonction $y$ et ses dérivées successives $y'$, $y''$, etc.</p>
+        </div>
+
+        <div class="example">
+            <span class="tag">📕 Exemples</span>
+            <p>• $y' = 2y$ : équation différentielle du premier ordre</p>
+            <p>• $y'' + 3y' - 2y = 0$ : équation différentielle du second ordre</p>
+            <p>• $y' = 3y + e^x$ : équation différentielle du premier ordre avec second membre</p>
+        </div>
+
+        <h3>1.2 Ordre d'une équation différentielle</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>L'<strong>ordre</strong> d'une équation différentielle est le <strong>plus grand ordre de dérivation</strong> qui apparaît dans l'équation.</p>
+        </div>
+
+        <h3>1.3 Solution d'une équation différentielle</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>Une <strong>solution</strong> d'une équation différentielle sur un intervalle $I$ est une fonction $y$ définie et dérivable sur $I$ qui vérifie l'équation pour tout $x \in I$.</p>
+        </div>
+
+        <div class="warning">
+            <span class="tag">⚠️ Attention</span>
+            <p>Contrairement aux équations algébriques classiques, une équation différentielle admet en général une <strong>infinité de solutions</strong>.</p>
+        </div>
+
+        <h3>1.4 Dans le programme de Terminale</h3>
+        <div class="property">
+            <span class="tag">📗 Programme</span>
+            <p>En Terminale Spécialité, on étudie uniquement les équations différentielles <strong>linéaires du premier ordre</strong> de la forme :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Forme générale étudiée</span>
+            $$y' = ay + b \quad \text{ou} \quad y' = ay + f(x)$$
+        </div>
+        <p>où $a$ et $b$ sont des constantes réelles et $f$ est une fonction.</p>
+    </div>
+
+    <!-- ==================== SECTION 2 : ÉQUATION y' = ay ==================== -->
+    <div class="section" id="s2">
+        <h2>2. Équation $y' = ay$</h2>
+
+        <h3>2.1 Théorème fondamental</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>Soit $a$ un nombre réel. Les solutions de l'équation différentielle $y' = ay$ sur $\mathbb{R}$ sont les fonctions :</p>
+        </div>
+        <div class="formula gold">
+            <span class="label">Solutions de $y' = ay$</span>
+            $$y(x) = C \cdot e^{ax}, \quad C \in \mathbb{R}$$
+        </div>
+
+        <h3>2.2 Démonstration</h3>
+        <div class="example">
+            <span class="tag">📕 Démonstration</span>
+            <p><strong>Étape 1 :</strong> Vérifions que $y(x) = C \cdot e^{ax}$ est solution.</p>
+            <p>$y'(x) = C \cdot a \cdot e^{ax} = a \cdot C \cdot e^{ax} = a \cdot y(x)$ ✓</p>
+            <p><strong>Étape 2 :</strong> Montrons que toute solution est de cette forme.</p>
+            <p>Soit $y$ une solution. Posons $z(x) = y(x) \cdot e^{-ax}$.</p>
+            <p>Alors $z'(x) = y'(x) \cdot e^{-ax} + y(x) \cdot (-a) \cdot e^{-ax} = e^{-ax}(y'(x) - a \cdot y(x)) = 0$.</p>
+            <p>Donc $z$ est constante : $z(x) = C$. Ainsi $y(x) = C \cdot e^{ax}$.</p>
+        </div>
+
+        <h3>2.3 Cas particuliers</h3>
+        <div class="property">
+            <span class="tag">📗 Cas particuliers</span>
+            <ul>
+                <li>Si $a = 0$ : $y' = 0$, les solutions sont les fonctions constantes $y(x) = C$</li>
+                <li>Si $a = 1$ : $y' = y$, les solutions sont $y(x) = C \cdot e^x$</li>
+                <li>Si $a = -1$ : $y' = -y$, les solutions sont $y(x) = C \cdot e^{-x}$</li>
+            </ul>
+        </div>
+
+        <h3>2.4 Exemple</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Résoudre $y' = 3y$.</p>
+            <p>Les solutions sont : $y(x) = C \cdot e^{3x}$, avec $C \in \mathbb{R}$.</p>
+        </div>
+
+        <h3>2.5 Représentation graphique</h3>
+        <div class="graph-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+                <line x1="50" y1="250" x2="400" y2="250" stroke="#666" stroke-width="1.5"/>
+                <line x1="50" y1="20" x2="50" y2="250" stroke="#666" stroke-width="1.5"/>
+                <polygon points="400,250 392,246 392,254" fill="#666"/>
+                <polygon points="50,20 46,28 54,28" fill="#666"/>
+                <text x="395" y="242" font-size="11" fill="#666" font-style="italic">x</text>
+                <text x="54" y="16" font-size="11" fill="#666" font-style="italic">y</text>
+                <text x="55" y="262" font-size="10" fill="#666">O</text>
+                <!-- C = 2 -->
+                <path d="M50,30 Q100,35 150,45 Q200,65 250,100 Q300,160 340,220 Q350,240 355,250" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+                <text x="270" y="80" font-size="11" fill="#58a6ff" font-style="italic">C = 2</text>
+                <!-- C = 1 -->
+                <path d="M50,60 Q100,65 150,75 Q200,95 250,130 Q300,180 340,235" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+                <text x="290" y="150" font-size="11" fill="#3fb950" font-style="italic">C = 1</text>
+                <!-- C = -1 -->
+                <path d="M50,170 Q100,160 150,145 Q200,125 250,100 Q300,65 340,40" fill="none" stroke="#f85149" stroke-width="2.5"/>
+                <text x="100" y="120" font-size="11" fill="#f85149" font-style="italic">C = −1</text>
+                <!-- C = -2 -->
+                <path d="M50,220 Q100,210 150,195 Q200,170 250,135 Q300,90 340,50" fill="none" stroke="#d29922" stroke-width="2.5"/>
+                <text x="120" y="175" font-size="11" fill="#d29922" font-style="italic">C = −2</text>
+            </svg>
+            <div class="graph-caption">Solutions de $y' = 2y$ pour différentes valeurs de $C$</div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 3 : ÉQUATION y' = ay + b ==================== -->
+    <div class="section" id="s3">
+        <h2>3. Équation $y' = ay + b$</h2>
+
+        <h3>3.1 Théorème fondamental</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>Soit $a$ un nombre réel <strong>non nul</strong> et $b$ un nombre réel. Les solutions de l'équation différentielle $y' = ay + b$ sur $\mathbb{R}$ sont les fonctions :</p>
+        </div>
+        <div class="formula gold">
+            <span class="label">Solutions de $y' = ay + b$</span>
+            $$y(x) = C \cdot e^{ax} - \frac{b}{a}, \quad C \in \mathbb{R}$$
+        </div>
+
+        <h3>3.2 Méthode de résolution</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <p><strong>Étape 1 :</strong> Trouver une <strong>solution particulière</strong> constante $y_0$.</p>
+            <p>On cherche $y_0$ telle que $y_0' = 0 = a \cdot y_0 + b$, donc $y_0 = -\dfrac{b}{a}$.</p>
+            <p><strong>Étape 2 :</strong> Résoudre l'équation homogène $y' = ay$.</p>
+            <p>Les solutions sont $y_h(x) = C \cdot e^{ax}$.</p>
+            <p><strong>Étape 3 :</strong> La solution générale est la somme : $y = y_h + y_0$.</p>
+        </div>
+
+        <h3>3.3 Exemple</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Résoudre $y' = 2y - 6$.</p>
+            <p><strong>Solution particulière :</strong> $y_0 = -\dfrac{-6}{2} = 3$ (vérification : $y_0' = 0 = 2 \times 3 - 6$ ✓)</p>
+            <p><strong>Équation homogène :</strong> $y' = 2y$ a pour solutions $y_h(x) = C \cdot e^{2x}$</p>
+            <p><strong>Solution générale :</strong> $y(x) = C \cdot e^{2x} + 3$, avec $C \in \mathbb{R}$</p>
+        </div>
+
+        <h3>3.4 Représentation graphique</h3>
+        <div class="graph-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+                <line x1="50" y1="250" x2="400" y2="250" stroke="#666" stroke-width="1.5"/>
+                <line x1="50" y1="20" x2="50" y2="250" stroke="#666" stroke-width="1.5"/>
+                <polygon points="400,250 392,246 392,254" fill="#666"/>
+                <polygon points="50,20 46,28 54,28" fill="#666"/>
+                <text x="395" y="242" font-size="11" fill="#666" font-style="italic">x</text>
+                <text x="54" y="16" font-size="11" fill="#666" font-style="italic">y</text>
+                <text x="55" y="262" font-size="10" fill="#666">O</text>
+                <!-- Asymptote y = 3 -->
+                <line x1="50" y1="100" x2="400" y2="100" stroke="#d29922" stroke-width="1.5" stroke-dasharray="6,4"/>
+                <text x="355" y="92" font-size="11" fill="#d29922" font-weight="bold" font-style="italic">y = 3</text>
+                <!-- C = 2 -->
+                <path d="M50,40 Q100,48 150,60 Q200,80 250,115 Q300,170 340,220 Q350,240 355,248" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+                <text x="260" y="60" font-size="11" fill="#58a6ff" font-style="italic">C = 2</text>
+                <!-- C = 0 -->
+                <line x1="50" y1="100" x2="400" y2="100" stroke="#3fb950" stroke-width="2.5"/>
+                <text x="60" y="115" font-size="11" fill="#3fb950" font-style="italic">C = 0</text>
+                <!-- C = -2 -->
+                <path d="M50,200 Q100,185 150,165 Q200,130 250,90 Q300,50 340,25" fill="none" stroke="#f85149" stroke-width="2.5"/>
+                <text x="180" y="100" font-size="11" fill="#f85149" font-style="italic">C = −2</text>
+            </svg>
+            <div class="graph-caption">Solutions de $y' = 2y - 6$ pour différentes valeurs de $C$</div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 4 : ÉQUATION y' = ay + f(x) ==================== -->
+    <div class="section" id="s4">
+        <h2>4. Équation $y' = ay + f(x)$</h2>
+
+        <h3>4.1 Principe général</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>La solution générale de l'équation $y' = ay + f(x)$ est la somme :</p>
+            <ul>
+                <li>De la solution générale de l'équation homogène $y' = ay$</li>
+                <li>D'une solution particulière de l'équation complète</li>
+            </ul>
+        </div>
+        <div class="formula gold">
+            <span class="label">Solution générale</span>
+            $$y(x) = y_h(x) + y_p(x)$$
+        </div>
+        <p>où $y_h(x) = C \cdot e^{ax}$ et $y_p(x)$ est une solution particulière.</p>
+
+        <h3>4.2 Cas particuliers au programme</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <p>Dans le programme de Terminale, $f(x)$ est généralement de la forme :</p>
+            <ul>
+                <li>$f(x) = P(x)$ où $P$ est un polynôme</li>
+                <li>$f(x) = A \cdot e^{mx}$ où $A$ et $m$ sont des constantes</li>
+            </ul>
+        </div>
+
+        <h3>4.3 Exemple avec second membre polynomial</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Résoudre $y' = 2y + x$.</p>
+            <p><strong>Équation homogène :</strong> $y' = 2y \Rightarrow y_h(x) = C \cdot e^{2x}$</p>
+            <p><strong>Solution particulière :</strong> On cherche $y_p(x) = ax + b$ (polynôme de degré 1).</p>
+            <p>$y_p'(x) = a$. On veut : $a = 2(ax + b) + x = (2a + 1)x + 2b$</p>
+            <p>Par identification : $a = 2b$ et $a = 2a + 1 \Rightarrow a = -1$ et $b = -\dfrac{1}{2}$</p>
+            <p>Donc $y_p(x) = -x - \dfrac{1}{2}$</p>
+            <p><strong>Solution générale :</strong> $y(x) = C \cdot e^{2x} - x - \dfrac{1}{2}$, avec $C \in \mathbb{R}$</p>
+        </div>
+
+        <h3>4.4 Exemple avec second membre exponentiel</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Résoudre $y' = 3y + e^{2x}$.</p>
+            <p><strong>Équation homogène :</strong> $y' = 3y \Rightarrow y_h(x) = C \cdot e^{3x}$</p>
+            <p><strong>Solution particulière :</strong> On cherche $y_p(x) = A \cdot e^{2x}$ (même forme que le second membre).</p>
+            <p>$y_p'(x) = 2A \cdot e^{2x}$. On veut : $2A \cdot e^{2x} = 3A \cdot e^{2x} + e^{2x}$</p>
+            <p>Donc $2A = 3A + 1 \Rightarrow A = -1$</p>
+            <p>Ainsi $y_p(x) = -e^{2x}$</p>
+            <p><strong>Solution générale :</strong> $y(x) = C \cdot e^{3x} - e^{2x}$, avec $C \in \mathbb{R}$</p>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 5 : PROBLÈME DE CAUCHY ==================== -->
+    <div class="section" id="s5">
+        <h2>5. Problème de Cauchy</h2>
+
+        <h3>5.1 Définition</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>Un <strong>problème de Cauchy</strong> (ou problème de condition initiale) consiste à trouver la solution d'une équation différentielle qui vérifie une <strong>condition initiale</strong> donnée :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Problème de Cauchy</span>
+            $$y' = ay + b \quad \text{et} \quad y(x_0) = y_0$$
+        </div>
+
+        <h3>5.2 Théorème d'existence et d'unicité</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>Pour toute condition initiale $y(x_0) = y_0$, il existe une <strong>unique solution</strong> de l'équation différentielle $y' = ay + b$ qui vérifie cette condition.</p>
+        </div>
+
+        <h3>5.3 Méthode de résolution</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <ol>
+                <li>Déterminer la solution générale $y(x) = C \cdot e^{ax} - \dfrac{b}{a}$</li>
+                <li>Utiliser la condition initiale pour déterminer la constante $C$</li>
+                <li>Conclure</li>
+            </ol>
+        </div>
+
+        <h3>5.4 Exemple</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Résoudre le problème de Cauchy : $y' = 2y - 4$ et $y(0) = 5$.</p>
+            <p><strong>Solution générale :</strong> $y(x) = C \cdot e^{2x} + 2$</p>
+            <p><strong>Condition initiale :</strong> $y(0) = C \cdot e^0 + 2 = C + 2 = 5$</p>
+            <p>Donc $C = 3$</p>
+            <p><strong>Solution unique :</strong> $y(x) = 3 \cdot e^{2x} + 2$</p>
+        </div>
+
+        <h3>5.5 Représentation graphique</h3>
+        <div class="graph-box">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+                <line x1="50" y1="250" x2="400" y2="250" stroke="#666" stroke-width="1.5"/>
+                <line x1="50" y1="20" x2="50" y2="250" stroke="#666" stroke-width="1.5"/>
+                <polygon points="400,250 392,246 392,254" fill="#666"/>
+                <polygon points="50,20 46,28 54,28" fill="#666"/>
+                <text x="395" y="242" font-size="11" fill="#666" font-style="italic">x</text>
+                <text x="54" y="16" font-size="11" fill="#666" font-style="italic">y</text>
+                <text x="55" y="262" font-size="10" fill="#666">O</text>
+                <!-- Point initial -->
+                <circle cx="50" cy="130" r="6" fill="#3fb950"/>
+                <text x="58" y="125" font-size="11" fill="#3fb950" font-weight="bold">y(0) = 5</text>
+                <!-- Solution unique -->
+                <path d="M50,130 Q80,135 120,150 Q180,180 250,215 Q300,240 340,248" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+                <text x="200" y="190" font-size="11" fill="#58a6ff" font-style="italic">y = 3e²ˣ + 2</text>
+            </svg>
+            <div class="graph-caption">Solution unique du problème de Cauchy $y' = 2y - 4$, $y(0) = 5$</div>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 6 : APPLICATIONS ==================== -->
+    <div class="section" id="s6">
+        <h2>6. Applications</h2>
+
+        <h3>6.1 Croissance exponentielle</h3>
+        <div class="example">
+            <span class="tag">📕 Modèle</span>
+            <p>Une population $N(t)$ dont le taux de croissance est proportionnel à la population suit l'équation :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Modèle de croissance</span>
+            $$N'(t) = \lambda \cdot N(t)$$
+        </div>
+        <p>La solution est : $N(t) = N_0 \cdot e^{\lambda t}$, où $N_0 = N(0)$ est la population initiale.</p>
+
+        <h3>6.2 Décroissance radioactive</h3>
+        <div class="example">
+            <span class="tag">📕 Modèle</span>
+            <p>La quantité $Q(t)$ d'une substance radioactive décroît selon :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Modèle de décroissance</span>
+            $$Q'(t) = -\lambda \cdot Q(t) \quad (\lambda > 0)$$
+        </div>
+        <p>La solution est : $Q(t) = Q_0 \cdot e^{-\lambda t}$.</p>
+
+        <h3>6.3 Loi de refroidissement de Newton</h3>
+        <div class="example">
+            <span class="tag">📕 Modèle</span>
+            <p>La température $T(t)$ d'un corps plongé dans un milieu à température constante $T_a$ suit :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Loi de Newton</span>
+            $$T'(t) = -k \cdot \big(T(t) - T_a\big)$$
+        </div>
+        <p>C'est une équation de la forme $y' = ay + b$ avec $a = -k$ et $b = k \cdot T_a$.</p>
+
+        <h3>6.4 Circuit électrique RC</h3>
+        <div class="example">
+            <span class="tag">📕 Modèle</span>
+            <p>La tension $u(t)$ aux bornes d'un condensateur dans un circuit RC suit :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Circuit RC</span>
+            $$RC \cdot u'(t) + u(t) = E$$
+        </div>
+        <p>Soit $u'(t) = -\dfrac{1}{RC} \cdot u(t) + \dfrac{E}{RC}$, une équation de la forme $y' = ay + b$.</p>
+    </div>
+
+    <!-- ==================== SECTION 7 : MÉTHODES ET PIÈGES ==================== -->
+    <div class="section" id="s7">
+        <h2>7. Méthodes et pièges classiques</h2>
+
+        <h3>7.1 Identifier le type d'équation</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <p>Mettre l'équation sous la forme $y' = ay + b$ ou $y' = ay + f(x)$ avant de la résoudre.</p>
+        </div>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>$2y' = 4y - 8 \Longleftrightarrow y' = 2y - 4$</p>
+            <p>$3y' + 6y = 9 \Longleftrightarrow y' = -2y + 3$</p>
+        </div>
+
+        <h3>7.2 Ne pas oublier la constante $C$</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Erreur fréquente</span>
+            <p>Oublier la constante $C$ dans la solution générale. Une équation différentielle a une <strong>infinité de solutions</strong>.</p>
+        </div>
+
+        <h3>7.3 Vérifier sa solution</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <p>Pour vérifier une solution, la réinjecter dans l'équation différentielle et vérifier que l'égalité est satisfaite.</p>
+        </div>
+
+        <h3>7.4 Piège : signe de $a$</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Piège</span>
+            <p>Dans l'équation $y' = ay + b$, le coefficient $a$ est le coefficient de $y$ <strong>après avoir mis l'équation sous forme normale</strong>.</p>
+            <p>Exemple : $y' = -3y + 6$ a pour solutions $y = C \cdot e^{-3x} + 2$ (et non $C \cdot e^{3x} + 2$).</p>
+        </div>
+
+        <h3>7.5 Piège : solution particulière constante</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Piège</span>
+            <p>La solution particulière constante de $y' = ay + b$ est $y_0 = -\dfrac{b}{a}$ (et non $\dfrac{b}{a}$).</p>
+            <p>Vérification : $y_0' = 0 = a \cdot \left(-\dfrac{b}{a}\right) + b = -b + b = 0$ ✓</p>
+        </div>
+
+        <h3>7.6 Tableau récapitulatif</h3>
+        <table>
+            <tr>
+                <th>Équation</th>
+                <th>Solution générale</th>
+            </tr>
+            <tr>
+                <td>$y' = ay$</td>
+                <td>$y(x) = C \cdot e^{ax}$</td>
+            </tr>
+            <tr>
+                <td>$y' = ay + b$ (avec $a \neq 0$)</td>
+                <td>$y(x) = C \cdot e^{ax} - \dfrac{b}{a}$</td>
+            </tr>
+            <tr>
+                <td>$y' = ay + f(x)$</td>
+                <td>$y(x) = C \cdot e^{ax} + y_p(x)$</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <div style="text-align: center; padding: 30px; color: var(--text-secondary); font-size: 0.9rem;">
+        <p>Cours complet — Équations Différentielles — Terminale Spécialité Mathématiques</p>
+        <p style="margin-top: 5px;">📐 Programme officiel de l'Éducation nationale</p>
+    </div>
+
+</div>
+
+</body>
+</html>
